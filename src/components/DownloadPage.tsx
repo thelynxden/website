@@ -1,4 +1,4 @@
-import { Blocks, Cpu, Package, Plug } from "lucide-react";
+import { Blocks, Cpu, Package, Plug, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 import { SIGNED } from "../data/signing.ts";
 import { Latest, Step, steps, System, type ReleaseState } from "./Download.tsx";
@@ -40,10 +40,11 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
       </div>
 
       <Section title="What you get">
-        <dl className="grid gap-x-10 gap-y-6 md:grid-cols-3">
+        <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2">
           {[
             [<Cpu key="c" />, "lynxc", "The compiler. Turns Lynx programs into native executables."],
             [<Package key="d" />, "den", "The package manager and build tool. Creates projects, builds them, runs their tests and fetches their dependencies."],
+            [<RefreshCw key="u" />, "lynxup", "The updater. lynxup update installs the newest Lynx the way you installed this one."],
             [<Plug key="l" />, "lynx-lsp", "The language server. Gives editors errors, completion and navigation, as in the VS Code extension."],
           ].map(([icon, name, text]) => <div key={name as string}><dt className="flex items-center gap-2 font-mono text-[1.15rem] font-medium">{icon}{name}</dt><dd className="mt-1 text-slate">{text}</dd></div>)}
         </dl>
