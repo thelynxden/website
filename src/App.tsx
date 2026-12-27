@@ -2,6 +2,7 @@ import { CircleDot, House, Map as MapIcon, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Github } from "./components/brands.tsx";
 import { Benchmarks } from "./components/Benchmarks.tsx";
+import { BuiltWith } from "./components/BuiltWith.tsx";
 import { Den } from "./components/Den.tsx";
 import { Download, type ReleaseState } from "./components/Download.tsx";
 import { DownloadPage } from "./components/DownloadPage.tsx";
@@ -36,6 +37,7 @@ export function App({ page }: { page: PageName }) {
             <Benchmarks />
             <Den />
             <SelfHosting />
+            <BuiltWith />
             <Download state={state} />
           </>
         )}
@@ -51,7 +53,7 @@ export function App({ page }: { page: PageName }) {
       <footer className="bg-ink py-11 text-snow">
         <div className="wrap flex flex-wrap items-center gap-x-10 gap-y-[18px]">
           <Brand label="Lynx home" />
-          <p className="flex-[1_1_320px] text-base text-silver">Free and open source under MIT or Apache 2.0. <a className={link} href={`${GITHUB}#built-with-ai`}>Built with AI</a>, and open about it.</p>
+          <p className="flex-[1_1_320px] text-base text-silver">Free and open source under MIT or Apache 2.0. <a className={link} href="/#built-with-ai">Built with AI</a>, and open about it.</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
             {([["Source", GITHUB, Github], ["Issues", `${GITHUB}/issues`, CircleDot], ["Roadmap", `${GITHUB}/blob/main/docs/TASKS.md`, MapIcon], ["Code signing policy", "/download#code-signing", ShieldCheck]] as const).map(([text, href, Icon]) => <a key={text} href={href} className={`${withIcon} underline-offset-[0.2em] hover:underline`}><Icon />{text}</a>)}
           </nav>

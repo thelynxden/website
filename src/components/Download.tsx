@@ -21,7 +21,7 @@ export const steps: [string, string][] = [
 
 export function Download({ state }: { state: ReleaseState }) {
   return (
-    <section id="download" className="wrap grid gap-14 pb-[clamp(80px,11vw,150px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section id="download" className="wrap grid gap-14 pt-[clamp(80px,11vw,150px)] pb-[clamp(80px,11vw,150px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div>
         <Heading>Download Lynx.</Heading>
         <div aria-live="polite" className="mt-6 grid justify-items-start gap-[18px] [&>p]:max-w-[30em] [&>p]:text-slate"><Latest state={state} /></div>
