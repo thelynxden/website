@@ -34,7 +34,7 @@ export function SectionHead({ title, children, onInk }: { title: string; childre
 
 export function Brand({ label }: { label: string }) {
   return (
-    <a href="#top" aria-label={label} className="inline-flex items-center gap-2.5 text-[1.3rem] font-[750] tracking-[-0.03em] no-underline [font-stretch:116%]">
+    <a href="/" aria-label={label} className="inline-flex items-center gap-2.5 text-[1.3rem] font-[750] tracking-[-0.03em] no-underline [font-stretch:116%]">
       <img src="/mark.png" alt="" width="34" height="35" />Lynx
     </a>
   );

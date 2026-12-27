@@ -4,7 +4,7 @@ import { button, DOCS, GITHUB, Heading, link } from "./ui.tsx";
 
 export type ReleaseState = "loading" | "none" | "failed" | { release: Release; files: File[]; visitor: Visitor };
 
-const steps: [string, string][] = [
+export const steps: [string, string][] = [
   ["Get the source", "git clone --recursive https://github.com/thelynxden/lynx"],
   ["Go into the folder", "cd lynx"],
   ["Run your first program", "cargo run -p lynxc --no-default-features -- run docs/examples/01-hello-world.lynx"],
@@ -22,6 +22,7 @@ export function Download({ state }: { state: ReleaseState }) {
         <p className="mt-1.5 mb-5 text-slate">You need Git, Rust and a C compiler: Clang, GCC or MSVC.</p>
         <ol className="grid gap-3.5">{steps.map(([title, command]) => <Step key={title} title={title} command={command} />)}</ol>
         <ul className="mt-6 flex flex-wrap gap-x-[26px] gap-y-2 font-semibold">
+          <li><a className={link} href="/download">Install guide and code signing</a></li>
           <li><a className={link} href={DOCS}>Read the docs</a></li>
           <li><a className={link} href={`${GITHUB}/tree/main/docs/examples`}>Browse the examples</a></li>
           <li><a className={link} href={`${GITHUB}/tree/main/editors/vscode`}>Get the VS Code extension</a></li>
@@ -31,7 +32,7 @@ export function Download({ state }: { state: ReleaseState }) {
   );
 }
 
-function Latest({ state }: { state: ReleaseState }) {
+export function Latest({ state }: { state: ReleaseState }) {
   if (state === "loading") return <p>Looking for the newest release.</p>;
   if (state === "none") return <><p>The first release isn't out yet. Until it is, you can build Lynx from source in three commands.</p><a className={button()} href={GITHUB}>Watch the repository</a></>;
   if (state === "failed") return <><p>GitHub didn't answer, so the newest version can't be shown here.</p><a className={button("solid")} href={RELEASES}>Open the releases page</a></>;
@@ -55,7 +56,7 @@ function Latest({ state }: { state: ReleaseState }) {
   );
 }
 
-function Step({ title, command }: { title: string; command: string }) {
+export function Step({ title, command }: { title: string; command: string }) {
   const [label, setLabel] = useState("Copy");
   async function copy() {
     try { await navigator.clipboard.writeText(command); setLabel("Copied"); }

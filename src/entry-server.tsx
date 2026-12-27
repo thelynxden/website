@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { App } from "./App.tsx";
+import { App, type PageName } from "./App.tsx";
 
-export const render = () => renderToString(<StrictMode><App /></StrictMode>);
+export const render = (page: PageName) => renderToString(<StrictMode><App page={page} /></StrictMode>);

@@ -29,7 +29,7 @@ export function Hero({ download }: { download?: Download }) {
         <h1 className="display animate-focus text-[clamp(2.7rem,5vw,4.5rem)]">The language that sees null coming.</h1>
         <p className="mt-[26px] max-w-[26em] text-xl/[1.45] text-slate">Lynx compiles to native code. It reads like Java, is shaped like C#, and imports like JavaScript.</p>
         <div className="mt-[30px] flex flex-wrap gap-3">
-          <a className={button("solid")} href={download?.asset.browser_download_url ?? "#download"}>
+          <a className={button("solid")} href={download?.asset.browser_download_url ?? "/download"}>
             {download ? `Download for ${download.system}` : "Download Lynx"}
           </a>
           <a className={button()} href="#language">See the code</a>

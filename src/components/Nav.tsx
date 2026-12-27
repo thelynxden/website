@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { clamp, onScroll } from "../lib/motion.ts";
 import { Brand, button, DOCS, GITHUB } from "./ui.tsx";
 
-const links = [["Language", "#language"], ["Benchmarks", "#speed"], ["Den", "#den"], ["Docs", DOCS], ["GitHub", GITHUB]];
+const links = [["Language", "/#language"], ["Benchmarks", "/#speed"], ["Den", "/#den"], ["Docs", DOCS], ["GitHub", GITHUB]];
 
 export function Nav() {
   const progress = useRef<HTMLElement>(null);
@@ -17,7 +17,7 @@ export function Nav() {
         <nav aria-label="Main" className="ml-auto hidden gap-7 sm:flex">
           {links.map(([text, href]) => <a key={text} href={href} className="underline-offset-[0.2em] hover:underline">{text}</a>)}
         </nav>
-        <a className={`${button("outline", "sm")} ml-auto sm:ml-0`} href="#download">Download</a>
+        <a className={`${button("outline", "sm")} ml-auto sm:ml-0`} href="/download">Download</a>
       </div>
       <i ref={progress} aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-eye" style={{ transform: "scaleX(0)" }} />
     </header>
