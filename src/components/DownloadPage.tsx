@@ -1,8 +1,8 @@
-import { Cpu, Package, Plug } from "lucide-react";
+import { Blocks, Cpu, Package, Plug } from "lucide-react";
 import type { ReactNode } from "react";
 import { SIGNED } from "../data/signing.ts";
 import { Latest, Step, steps, System, type ReleaseState } from "./Download.tsx";
-import { DOCS, GITHUB, link } from "./ui.tsx";
+import { button, DOCS, EXTENSION, GITHUB, link } from "./ui.tsx";
 
 const PEOPLE = "https://github.com/orgs/thelynxden/people";
 const mono = "rounded-[5px] bg-snow/70 px-1.5 py-0.5 font-mono text-[0.9em]";
@@ -44,7 +44,7 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
           {[
             [<Cpu key="c" />, "lynxc", "The compiler. Turns Lynx programs into native executables."],
             [<Package key="d" />, "den", "The package manager and build tool. Creates projects, builds them, runs their tests and fetches their dependencies."],
-            [<Plug key="l" />, "lynx-lsp", "The language server. Gives editors errors, completion and navigation."],
+            [<Plug key="l" />, "lynx-lsp", "The language server. Gives editors errors, completion and navigation, as in the VS Code extension."],
           ].map(([icon, name, text]) => <div key={name as string}><dt className="flex items-center gap-2 font-mono text-[1.15rem] font-medium">{icon}{name}</dt><dd className="mt-1 text-slate">{text}</dd></div>)}
         </dl>
       </Section>
@@ -61,6 +61,12 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
             </section>
           ))}
         </div>
+      </Section>
+
+      <Section title="Set up your editor">
+        <p>The VS Code extension shows errors as you type, completes names, formats files, and runs and debugs programs. In VS Code, search for <strong className="text-ink">Lynxlang Den Tools</strong>, or run this:</p>
+        <ol className="max-w-[820px] text-ink"><Step title="Install the extension" command="code --install-extension thelynxden.lynxlang" /></ol>
+        <p><a className={button()} href={EXTENSION}><Blocks />Open it in the Marketplace</a></p>
       </Section>
 
       <Section title="Check your download">

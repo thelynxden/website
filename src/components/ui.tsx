@@ -16,6 +16,7 @@ export function button(look: keyof typeof looks = "outline", size: keyof typeof 
 export const withIcon = "inline-flex items-center gap-1.5 align-bottom";
 export const link = "underline underline-offset-[0.2em]";
 export const GITHUB = "https://github.com/thelynxden/lynx";
+export const EXTENSION = "https://marketplace.visualstudio.com/items?itemName=thelynxden.lynxlang";
 export const DOCS = "https://docs.lynxlang.dev";
 
 /** A heading that comes into focus as it scrolls into view. */

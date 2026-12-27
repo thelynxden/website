@@ -1,8 +1,8 @@
-import { BookOpen, Check, Copy, Download as DownloadIcon, FileCode, FileDown, FileText, ShieldCheck, X } from "lucide-react";
+import { Blocks, BookOpen, Check, Copy, Download as DownloadIcon, FileCode, FileDown, FileText, ShieldCheck, X } from "lucide-react";
 import { useState } from "react";
 import { best, RELEASES, type Download as File, type Release, type Visitor } from "../lib/releases.ts";
 import { Apple, Github, Linux, Windows } from "./brands.tsx";
-import { button, DOCS, GITHUB, Heading, link, withIcon } from "./ui.tsx";
+import { button, DOCS, EXTENSION, GITHUB, Heading, link, withIcon } from "./ui.tsx";
 
 const MARKS: Record<string, () => React.JSX.Element> = { Windows, macOS: Apple, Linux };
 /** A system's name with its mark. */
@@ -34,7 +34,7 @@ export function Download({ state }: { state: ReleaseState }) {
           <li><a className={`${link} ${withIcon}`} href="/download"><FileDown />Install guide and code signing</a></li>
           <li><a className={`${link} ${withIcon}`} href={DOCS}><BookOpen />Read the docs</a></li>
           <li><a className={`${link} ${withIcon}`} href={`${GITHUB}/tree/main/docs/examples`}><FileCode />Browse the examples</a></li>
-          <li><a className={`${link} ${withIcon}`} href={`${GITHUB}/tree/main/editors/vscode`}><Github />Get the VS Code extension</a></li>
+          <li><a className={`${link} ${withIcon}`} href={EXTENSION}><Blocks />Get the VS Code extension</a></li>
         </ul>
       </div>
     </section>
