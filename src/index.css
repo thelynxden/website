@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/spline-sans-mono";
+
+/* The palette comes from the logo: snow, silver fur, slate fur, black outline, blue eye. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-frost: #e6eaf1;
+  --color-snow: #fafbfd;
+  --color-silver: #b9bdcd;
+  --color-slate: #4b4e60;
+  --color-steel: #6d7187;
+  --color-coal: #14161f;
+  --color-ink: #06070b;
+  --color-eye: #0a9bf5;
+  --color-eye-deep: #005fa8;
+  --color-coral: #ff8576;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, Consolas, monospace;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 54rem;
+  --animate-focus: focus 0.7s var(--ease-out);
+  --animate-arrive: arrive 0.35s var(--ease-out);
+  --animate-underline: underline 0.5s var(--ease-out);
+  --animate-mend: mend 0.5s var(--ease-out);
+  --animate-wipe: wipe 0.4s var(--ease-out) both;
+  @keyframes focus { from { filter: blur(14px); opacity: 0.2; } }
+  @keyframes arrive { from { opacity: 0; translate: -8px 0; } }
+  @keyframes underline { from { background-size: 0 2px; } }
+  @keyframes mend { from { background-color: var(--color-eye); } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+
+/* Room to hold the language tour in place while its samples change (PINNED in lib/motion.ts) */
+@custom-variant pin (@media (min-width: 54rem) and (min-height: 720px) and (prefers-reduced-motion: no-preference));
+
+@utility wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+@utility display { font-stretch: 116%; font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; color-scheme: light; }
+  body { background: var(--color-frost); color: var(--color-ink); font: 400 18px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-eye); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* Scroll effects: lib/motion.ts sets --p from 0 to 1. Without it, everything is in its final state. */
+.sharpen { filter: blur(calc((1 - var(--p, 1)) * 14px)); opacity: calc(0.2 + var(--p, 1) * 0.8); }
+.widen { clip-path: inset(0 calc((1 - var(--p, 1)) * max(16px, (100vw - 1288px) / 2)) round calc((1 - var(--p, 1)) * 48px)); }
+.stage { --line: clamp(0, var(--p, 1) * 2 - var(--i), 1); }
+.stage img { opacity: calc(0.15 + 0.85 * clamp(0, (var(--p, 1) * 2 - var(--i) + 0.25) * 4, 1)); }
+.stage-line { transform: scaleX(var(--line)); transform-origin: left; }
+@media (width < 54rem) { .stage-line { transform: scaleY(var(--line)); transform-origin: top; } }
+
+/* Code colours, on dark and on light panels */
+.tok-k { color: #7cc8ff; } .tok-t { color: #c9c4f4; } .tok-s { color: #b7e3c0; } .tok-c { color: #969bb0; } .tok-f { color: #fff; } .tok-n { color: #f3cf9b; }
+.on-light :is(.tok-k) { color: var(--color-eye-deep); } .on-light .tok-t { color: #574aa3; } .on-light .tok-s { color: #1b6b3a; } .on-light .tok-c { color: #62667a; } .on-light .tok-f { color: var(--color-ink); font-weight: 500; } .on-light .tok-n { color: #8a4b00; }
+
+/* Benchmark bars grow for as long as the program ran, times eight (--d) */
+.race-wait .bar { transform: scaleX(0); } .race-wait .after-bar { opacity: 0; }
+.race-go .bar { animation: grow var(--d) linear both; } .race-go .after-bar { animation: show 0.25s var(--d) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes show { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
