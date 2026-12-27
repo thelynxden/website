@@ -1,6 +1,7 @@
+import { Cpu, Package, Plug } from "lucide-react";
 import type { ReactNode } from "react";
 import { SIGNED } from "../data/signing.ts";
-import { Latest, Step, steps, type ReleaseState } from "./Download.tsx";
+import { Latest, Step, steps, System, type ReleaseState } from "./Download.tsx";
 import { DOCS, GITHUB, link } from "./ui.tsx";
 
 const PEOPLE = "https://github.com/orgs/thelynxden/people";
@@ -41,10 +42,10 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
       <Section title="What you get">
         <dl className="grid gap-x-10 gap-y-6 md:grid-cols-3">
           {[
-            ["lynxc", "The compiler. Turns Lynx programs into native executables."],
-            ["den", "The package manager and build tool. Creates projects, builds them, runs their tests and fetches their dependencies."],
-            ["lynx-lsp", "The language server. Gives editors errors, completion and navigation."],
-          ].map(([name, text]) => <div key={name}><dt className="font-mono text-[1.15rem] font-medium">{name}</dt><dd className="mt-1 text-slate">{text}</dd></div>)}
+            [<Cpu key="c" />, "lynxc", "The compiler. Turns Lynx programs into native executables."],
+            [<Package key="d" />, "den", "The package manager and build tool. Creates projects, builds them, runs their tests and fetches their dependencies."],
+            [<Plug key="l" />, "lynx-lsp", "The language server. Gives editors errors, completion and navigation."],
+          ].map(([icon, name, text]) => <div key={name as string}><dt className="flex items-center gap-2 font-mono text-[1.15rem] font-medium">{icon}{name}</dt><dd className="mt-1 text-slate">{text}</dd></div>)}
         </dl>
       </Section>
 
@@ -52,7 +53,7 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
         <div className="grid gap-5 md:grid-cols-3">
           {systems.map(s => (
             <section key={s.name} className="rounded-[14px] bg-snow p-6">
-              <h3 className="text-[1.35rem] font-[650]">{s.name}</h3>
+              <h3 className="text-[1.35rem] font-[650]"><System name={s.name} /></h3>
               <p className="text-base text-slate">{s.needs}</p>
               {([["Install", s.install], ["To link programs", s.linker], ["Remove", s.remove]] as [string, ReactNode][]).map(([title, text]) => (
                 <div key={title} className="mt-4"><h4 className="font-semibold">{title}</h4><p className="text-base text-slate [&_code]:bg-frost [&_code]:wrap-anywhere">{text}</p></div>
@@ -65,9 +66,9 @@ export function DownloadPage({ state }: { state: ReleaseState }) {
       <Section title="Check your download">
         <p>Every release has a <code className={mono}>SHA256SUMS</code> file. Compare its line for your file with what your computer says:</p>
         <ul className="grid gap-2">
-          <li>Windows: <code className={mono}>certutil -hashfile FILE SHA256</code></li>
-          <li>macOS: <code className={mono}>shasum -a 256 FILE</code></li>
-          <li>Linux: <code className={mono}>sha256sum FILE</code></li>
+          <li><System name="Windows" />: <code className={mono}>certutil -hashfile FILE SHA256</code></li>
+          <li><System name="macOS" />: <code className={mono}>shasum -a 256 FILE</code></li>
+          <li><System name="Linux" />: <code className={mono}>sha256sum FILE</code></li>
         </ul>
       </Section>
 

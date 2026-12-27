@@ -9,9 +9,11 @@ const looks = {
 };
 const sizes = { sm: "px-4 py-1.5 text-base", md: "px-[22px] py-3", lg: "px-7 py-4 text-[1.2rem]" };
 export function button(look: keyof typeof looks = "outline", size: keyof typeof sizes = "md") {
-  return `inline-block shrink-0 whitespace-nowrap rounded-[10px] font-semibold no-underline transition-colors ${looks[look]} ${sizes[size]}`;
+  return `inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-semibold no-underline transition-colors ${looks[look]} ${sizes[size]}`;
 }
 
+/** A link or label with an icon in front of it. */
+export const withIcon = "inline-flex items-center gap-1.5 align-bottom";
 export const link = "underline underline-offset-[0.2em]";
 export const GITHUB = "https://github.com/thelynxden/lynx";
 export const DOCS = "https://docs.lynxlang.dev";

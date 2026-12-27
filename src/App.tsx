@@ -1,4 +1,6 @@
+import { CircleDot, House, Map as MapIcon, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Github } from "./components/brands.tsx";
 import { Benchmarks } from "./components/Benchmarks.tsx";
 import { Den } from "./components/Den.tsx";
 import { Download, type ReleaseState } from "./components/Download.tsx";
@@ -7,7 +9,7 @@ import { Hero } from "./components/Hero.tsx";
 import { Nav } from "./components/Nav.tsx";
 import { SelfHosting } from "./components/SelfHosting.tsx";
 import { Tour } from "./components/Tour.tsx";
-import { Brand, button, GITHUB, link } from "./components/ui.tsx";
+import { Brand, button, GITHUB, link, withIcon } from "./components/ui.tsx";
 import { best, downloads, latest, visitor } from "./lib/releases.ts";
 
 /** The page at an address of this site; `null` when there is none. */
@@ -42,7 +44,7 @@ export function App({ page }: { page: PageName }) {
           <div className="wrap py-[clamp(80px,16vh,180px)]">
             <h1 className="display text-[clamp(2.7rem,5vw,4.5rem)]">There is no page here.</h1>
             <p className="mt-6 mb-8 text-xl text-slate">The address may be mistyped, or the page has moved.</p>
-            <a className={button("solid")} href="/">Go to the start page</a>
+            <a className={button("solid")} href="/"><House />Go to the start page</a>
           </div>
         )}
       </main>
@@ -51,7 +53,7 @@ export function App({ page }: { page: PageName }) {
           <Brand label="Lynx home" />
           <p className="flex-[1_1_320px] text-base text-silver">Free and open source under MIT or Apache 2.0. <a className={link} href={`${GITHUB}#built-with-ai`}>Built with AI</a>, and open about it.</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-            {[["Source", GITHUB], ["Issues", `${GITHUB}/issues`], ["Roadmap", `${GITHUB}/blob/main/docs/TASKS.md`], ["Code signing policy", "/download#code-signing"]].map(([text, href]) => <a key={text} href={href} className="underline-offset-[0.2em] hover:underline">{text}</a>)}
+            {([["Source", GITHUB, Github], ["Issues", `${GITHUB}/issues`, CircleDot], ["Roadmap", `${GITHUB}/blob/main/docs/TASKS.md`, MapIcon], ["Code signing policy", "/download#code-signing", ShieldCheck]] as const).map(([text, href, Icon]) => <a key={text} href={href} className={`${withIcon} underline-offset-[0.2em] hover:underline`}><Icon />{text}</a>)}
           </nav>
         </div>
       </footer>

@@ -41,6 +41,8 @@
 @utility display { font-stretch: 116%; font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
 
 @layer base {
+  /* Icons follow the size of the text next to them */
+  .lucide, .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; color-scheme: light; }
   body { background: var(--color-frost); color: var(--color-ink); font: 400 18px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   button, summary { cursor: pointer; }
