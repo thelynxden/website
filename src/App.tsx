@@ -1,6 +1,6 @@
 import { CircleDot, House, Map as MapIcon, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Github } from "./components/brands.tsx";
+import { Discord, Github } from "./components/brands.tsx";
 import { Benchmarks } from "./components/Benchmarks.tsx";
 import { BuiltWith } from "./components/BuiltWith.tsx";
 import { Den } from "./components/Den.tsx";
@@ -10,7 +10,7 @@ import { Hero } from "./components/Hero.tsx";
 import { Nav } from "./components/Nav.tsx";
 import { SelfHosting } from "./components/SelfHosting.tsx";
 import { Tour } from "./components/Tour.tsx";
-import { Brand, button, GITHUB, link, withIcon } from "./components/ui.tsx";
+import { Brand, button, DISCORD, GITHUB, link, withIcon } from "./components/ui.tsx";
 import { best, downloads, latest, visitor } from "./lib/releases.ts";
 
 /** The page at an address of this site; `null` when there is none. */
@@ -55,7 +55,7 @@ export function App({ page }: { page: PageName }) {
           <Brand label="Lynx home" />
           <p className="flex-[1_1_320px] text-base text-silver">Free and open source under MIT or Apache 2.0. <a className={link} href="/#built-with-ai">Built with AI</a>, and open about it.</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-            {([["Source", GITHUB, Github], ["Issues", `${GITHUB}/issues`, CircleDot], ["Roadmap", `${GITHUB}/blob/main/docs/TASKS.md`, MapIcon], ["Code signing policy", "/download#code-signing", ShieldCheck]] as const).map(([text, href, Icon]) => <a key={text} href={href} className={`${withIcon} underline-offset-[0.2em] hover:underline`}><Icon />{text}</a>)}
+            {([["Source", GITHUB, Github], ["Discord", DISCORD, Discord], ["Issues", `${GITHUB}/issues`, CircleDot], ["Roadmap", `${GITHUB}/blob/main/docs/TASKS.md`, MapIcon], ["Code signing policy", "/download#code-signing", ShieldCheck]] as const).map(([text, href, Icon]) => <a key={text} href={href} className={`${withIcon} underline-offset-[0.2em] hover:underline`}><Icon />{text}</a>)}
           </nav>
         </div>
       </footer>

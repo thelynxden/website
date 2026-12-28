@@ -16,6 +16,7 @@ export function button(look: keyof typeof looks = "outline", size: keyof typeof 
 export const withIcon = "inline-flex items-center gap-1.5 align-bottom";
 export const link = "underline underline-offset-[0.2em]";
 export const GITHUB = "https://github.com/thelynxden/lynx";
+export const DISCORD = "https://discord.lynxlang.dev";
 export const EXTENSION = "https://marketplace.visualstudio.com/items?itemName=thelynxden.lynxlang";
 export const DOCS = "https://docs.lynxlang.dev";
 
@@ -37,7 +38,7 @@ export function SectionHead({ title, children, onInk }: { title: string; childre
 
 export function Brand({ label }: { label: string }) {
   return (
-    <a href="/" aria-label={label} className="inline-flex items-center gap-2.5 text-[1.3rem] font-[750] tracking-[-0.03em] no-underline [font-stretch:116%]">
+    <a href="/" aria-label={label} className="inline-flex shrink-0 items-center gap-2.5 text-[1.3rem] font-[750] tracking-[-0.03em] no-underline [font-stretch:116%]">
       <img src="/mark.png" alt="" width="34" height="35" />Lynx
     </a>
   );
