@@ -8,6 +8,7 @@ import { Download, type ReleaseState } from "./components/Download.tsx";
 import { DownloadPage } from "./components/DownloadPage.tsx";
 import { Hero } from "./components/Hero.tsx";
 import { Nav } from "./components/Nav.tsx";
+import { ProjectFile } from "./components/ProjectFile.tsx";
 import { SelfHosting } from "./components/SelfHosting.tsx";
 import { Tour } from "./components/Tour.tsx";
 import { Brand, button, DISCORD, GITHUB, link, withIcon } from "./components/ui.tsx";
@@ -36,6 +37,7 @@ export function App({ page }: { page: PageName }) {
             <Tour />
             <Benchmarks />
             <Den />
+            <ProjectFile />
             <SelfHosting />
             <BuiltWith />
             <Download state={state} />
