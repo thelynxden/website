@@ -13,7 +13,7 @@ export function Benchmarks() {
     <section id="speed" ref={section} className="widen bg-ink py-[clamp(80px,10vw,130px)] text-snow">
       <div className="wrap">
         <SectionHead title="Measured against C, Rust, Go and Java." onInk>
-          The same six programs in five languages, timed on every commit. Lynx is level with C at arithmetic. It is slowest at growing lists, and you should know that before you pick it.
+          The same nine programs in five languages, timed on every commit. Lynx is level with C at arithmetic, and ahead of it when a program creates many small objects. It is behind at growing lists and at large heaps that keep changing, and you should know that before you pick it.
         </SectionHead>
         <div ref={charts} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] gap-x-16 gap-y-14">
           {races.map(r => <Race key={r.name} race={r} round={round} />)}
@@ -28,7 +28,10 @@ export function Benchmarks() {
             <ul className="mt-3.5 mb-2.5 grid max-w-[46em] list-disc gap-2 pl-5 text-base text-silver">
               <li>Lynx is built with <code className={mono}>lynxc build --release</code> and the LLVM backend, C with <code className={mono}>-O2</code>, Rust with <code className={mono}>opt-level=3</code>, Go with <code className={mono}>go build</code>, and Java runs on JDK 21.</li>
               <li>Each CI run starts every program seven times and keeps the fastest. The time includes starting the process, so Java's includes starting the JVM.</li>
-              <li>The runs are Linux x64 CI jobs for commits {COMMITS.map((c, i) => <span key={c}>{i > 0 && (i === COMMITS.length - 1 ? " and " : ", ")}<a className={link} href={`${GITHUB}/commit/${c}`}>{c.slice(0, 7)}</a></span>)}, 22 to 23 December 2026. CI machines are shared, so times move between runs.</li>
+              <li>The runs are Linux x64 CI jobs for commits {COMMITS.map((c, i) => <span key={c}>{i > 0 && (i === COMMITS.length - 1 ? " and " : ", ")}<a className={link} href={`${GITHUB}/commit/${c}`}>{c.slice(0, 7)}</a></span>)}, 30 December 2026. CI machines are shared, so times move between runs.</li>
+              <li>The C and Rust programs allocate each object with the system's allocator and free it. Lynx's garbage collector does that work in bulk, which is why it is ahead with small objects. A C program with an allocator of its own could be faster than all of these.</li>
+              <li>The time is what a clock shows. The garbage collectors of Lynx, Go and Java can use other processor cores meanwhile.</li>
+              <li>Maps are each language's standard hash map. C has none, so its map is written for this program. Rust's default also protects against keys chosen to slow it down, which takes time.</li>
               <li>These are small programs. They don't measure memory use, compile time or a large application.</li>
               <li>Run them yourself with <code className={mono}>cargo xtask bench --compare</code>, or <a className={link} href={`${GITHUB}/tree/main/tests/bench`}>read the programs</a>.</li>
             </ul>
